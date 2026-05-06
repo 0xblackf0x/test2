@@ -1,0 +1,32 @@
+services:
+  web:
+    build: .
+    ports:
+      - "80:8000"
+    environment:
+      - DB_NAME=vulnerable_bank
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DEBUG=0
+      # Путь до config.json указываем явно — агент читает его через
+      # IMMUNITY_CONFIG_PATH (см. setting/config.py::resolve_config_path).
+      - IMMUNITY_CONFIG_PATH=/iast/config.json
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./static/uploads:/app/static/uploads
+      - ./iast_config.json:/iast/config.json:ro
+    networks:
+      vuln_network:
+        ipv4_address: 172.20.0.10
+    restart: always
+
+networks:
+  vuln_network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+          gateway: 172.20.0.1

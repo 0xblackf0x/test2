@@ -1,0 +1,1 @@
+Demo file inside demo_safe/. Try name note.txt or traversal payloads relative to this folder.

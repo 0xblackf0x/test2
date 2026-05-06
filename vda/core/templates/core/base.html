@@ -1,0 +1,34 @@
+{% load static %}
+
+
+<html>
+<head>
+
+<link rel="stylesheet" type="text/css" href="{% static 'core/style.css' %}">
+
+</head>
+
+<body>
+<div class="container">
+    <div class="navbar">
+      <a href="/#">Home</a>
+      <a href="/utils/testconn">Command Execution</a>
+      <a href="/utils/ssrf">SSRF</a>
+      <a href="/utils/filerunner">File Inclusion</a>
+      <a href="/utils/userlookup">SQL Injection</a>
+      <a href="/utils/xxe">XXE</a>
+      <a href="/utils/deserialize">Deserialize</a>
+      <a href="/utils/redos">ReDoS</a>
+      <a href="/utils/path-read">Path read</a>
+    </div>
+    <div class="sidenav">
+      <p class="navinfo">{% autoescape off %}{{ navinfo }}{% endautoescape %}</p>
+    </div>
+    <div class="main">
+        {% block content %}{% endblock %}
+    </div>
+
+</div>
+</body>
+
+</html>
